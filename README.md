@@ -127,17 +127,26 @@ lists of Indian hospitals.
 
 <img src="docs/images/suggestion.png" width="720" alt="The AI suggests whole abdomen ultrasound for USG Whole Abd, with its reason and an Approve button">
 
-**To build it:** Claude Code wrote most of the code. I worked through the design with it part by part, made the decisions
-and questioned what it produced. These are places where I had to correct it:
+**To build it:** Claude Code wrote most of the code. I went through the design with it part by part, made the decisions
+and kept questioning what it gave me.
 
-- **Patient IDs.** It only accepted IDs with exactly six digits, because all the samples had six. I asked what happens to
-  a longer or shorter ID. Real patients would have been turned away, so the rule is now `SH-` and any number of digits.
-- **Error handling.** There was none for unexpected errors, so the hospital would have got a generic web page. Now
-  it is told to send the message again, and the error is logged.
-- **The missing order, 5522.** It said this was a scan. I asked how it knew. It did not: we only know that a number was
+**The main thing I had to correct: the AI's suggestions.** I asked Claude Code if we check what Gemini suggests. It only
+made sure the answer was on our list. The problem is that Gemini can pick a scan that looks right but isn't. For example:
+"NCCT Abdomen Pelvis" means a CT without contrast, but in testing it suggested the one with contrast. A person still has to
+approve it, but it's easy to approve a wrong one when you're busy. So now the code also checks the type of scan, the
+contrast and the view, and hides the suggestion if they don't match.
+
+I also asked where the test names came from, and they were basically made up. Now 24 of the 39 are from actual hospital
+price lists.
+
+**A few smaller ones:**
+
+- **Patient IDs.** It only accepted six digits, because all the samples had six. What if Sunrise sends a longer one? We
+  would have rejected it. Now it's `SH-` and any number of digits.
+- **Order 5522.** It said this was a scan. I asked how it knew, and it didn't. All we actually know is that a number was
   skipped.
-- **The worklist.** It split open and finished orders into two sections. One table with a filter does the same job and is
-  easier to scan.
+- **Errors.** If something broke on our side, the hospital would have got a generic web page. Now we ask them to send the
+  message again, and we log the error.
 
 ## What I would build next
 
