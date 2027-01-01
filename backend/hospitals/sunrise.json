@@ -1,0 +1,15 @@
+{
+  "name": "Sunrise Multispeciality Hospital",
+  "senders": [
+    { "application": "SUNRISE_HIS", "facility": "SUNRISE" }
+  ],
+  "mrn": { "field": "PID-3.1", "pattern": "SH-\\d+" },
+  "dates": { "birth_date": "%Y%m%d", "date_time": "%Y%m%d%H%M%S" },
+  "procedures": {
+    "CTHEAD": "CT-BRAIN-PLAIN",
+    "CTAPC": "CT-ABD-PELVIS-CON",
+    "MRLS": "MR-LSPINE-PLAIN",
+    "XRCHPA": "XR-CHEST-PA"
+  },
+  "message_ids_in_sequence": true
+}

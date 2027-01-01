@@ -1,0 +1,7 @@
+{
+  "CT-BRAIN-PLAIN": { "name": "CT brain without contrast", "modality": "CT" },
+  "CT-ABD-PELVIS-CON": { "name": "CT abdomen and pelvis with contrast", "modality": "CT" },
+  "MR-LSPINE-PLAIN": { "name": "MRI lumbar spine without contrast", "modality": "MR" },
+  "XR-CHEST-PA": { "name": "X-ray chest, PA view", "modality": "DX" },
+  "US-ABDOMEN-WHOLE": { "name": "Ultrasound, whole abdomen", "modality": "US" }
+}
