@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: superpacs
+      POSTGRES_PASSWORD: superpacs # local development only
+      POSTGRES_DB: superpacs
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U superpacs
+      interval: 2s
+      retries: 15
+
+  backend:
+    build: backend
+    environment:
+      DATABASE_URL: postgresql://superpacs:superpacs@db:5432/superpacs
+      TZ: Asia/Kolkata # HL7 times have no time zone, so ours must be the hospital's local time
+    env_file:
+      - path: backend/.env # only for the AI key
+        required: false
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend/hospitals:/sunrise/backend/hospitals # a config edit works straight away
+      - ./samples:/sunrise/samples
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck: # "up" returns only once the app can answer, because the frontend waits for this
+      test: python -c "from urllib.request import urlopen; urlopen('http://localhost:8000/api/procedures')"
+      interval: 2s
+      retries: 15
+
+  frontend:
+    build: frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db:
