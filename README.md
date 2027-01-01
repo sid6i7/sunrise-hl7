@@ -22,10 +22,6 @@ The go-live note for Sunrise's IT team is in [GO-LIVE.md](GO-LIVE.md).
 
 ![The worklist, with one possible duplicate patient and one order that needs mapping](docs/images/worklist.png)
 
-| Two patient IDs that may be one person | A rejected message, and what the hospital needs to fix |
-|---|---|
-| ![Two patient records side by side, with the same birth date, sex and phone](docs/images/duplicate.png) | ![The reasons a message was rejected, above the original message](docs/images/rejected.png) |
-
 ## Run it
 
 You only need Docker ([how to install it](https://docs.docker.com/get-docker/)). It sets up everything else.
@@ -102,6 +98,14 @@ try this on.
 | 6 | Cancels the order from message 2 | Marks the order Cancelled and keeps it on record. It can no longer be reported |
 | 6 | The cancellation was sent at 11:15, but the scan was booked for 09:45, so it may already have happened | Cancels the order without a warning. We ask the hospital (Q13 in [docs/NOTES.md](docs/NOTES.md)) |
 | All | The message numbers skip 104 and 107 | Shows each gap under **To fix** in the message log, because a message may have been lost. Staff can copy a note for the hospital and mark the gap as checked |
+
+**Message 3: two patient IDs that may be one person**
+
+<img src="docs/images/duplicate.png" width="720" alt="Two patient records side by side, with the same birth date, sex and phone">
+
+**Message 5: rejected, with what the hospital needs to fix**
+
+<img src="docs/images/rejected.png" width="720" alt="The two reasons the message was rejected, with a button to copy them for hospital IT">
 
 Cases the samples do not include, such as the same message arriving twice or a cancellation arriving before its order,
 are in [docs/NOTES.md](docs/NOTES.md). It also has every assumption, the open questions for Sunrise and the reason for each decision.
