@@ -8,19 +8,19 @@ Things we treat as true but Sunrise has not confirmed.
 
 | # | We assume | Why we think so | If we are wrong | Where to change it |
 |---|---|---|---|---|
-| A1 | A patient ID is `SH-` and then digits, of any length | The assignment confirms `SH-`. All six samples have 6 digits | We accept an ID with too few or too many digits | `mrn` in [sunrise.json](backend/hospitals/sunrise.json) |
-| A2 | Birth dates are always year, month, day (`19780412`) | Five of the six samples | We reject more messages than we should | `dates` in [sunrise.json](backend/hospitals/sunrise.json) |
-| A3 | Every Sunrise system uses the sender names `SUNRISE_HIS` and `SUNRISE` | All six samples | We refuse the message as an unknown sender | `senders` in [sunrise.json](backend/hospitals/sunrise.json) |
-| A4 | A message holds one patient, one order and one scan | All six samples | We reject a valid order with several scans | [rules.py](backend/rules.py) |
-| A5 | The time in `OBR-6` is when the scan is booked | HL7 calls it the requested time, so it may only be a request | The worklist shows the wrong scan time | `fields` in [config.py](backend/config.py) |
-| A6 | The order number in `ORC-2` is never reused within a hospital | It looks like a counter | Two orders could be mixed up | [records.py](backend/records.py) |
-| A7 | An order without a phone number means "not sent", not "delete the phone" | Message 2 has no phone, but message 1 did | We keep an old phone number | [records.py](backend/records.py) |
-| A8 | The same birth date and phone under two patient IDs may be one person | The assignment's own example | Twins sharing a parent's phone get flagged. We only flag, never merge | [views.py](backend/views.py) |
-| A9 | Message IDs go up by one | 101, 102, 103, 105, 106, 108 | We warn about messages that were never meant for us | `message_ids_in_sequence` in [sunrise.json](backend/hospitals/sunrise.json) |
-| A10 | Sunrise's system can show a long reply | We send every reason in full. HL7 2.3 allows 80 characters there, so ours can be too long | They see only the first reason. Our message log has them all | [outgoing.py](backend/outgoing.py) |
+| A1 | A patient ID is `SH-` and then digits, of any length | The assignment confirms `SH-`. All six samples have 6 digits | We accept an ID with too few or too many digits | `mrn` in [sunrise.json](../backend/hospitals/sunrise.json) |
+| A2 | Birth dates are always year, month, day (`19780412`) | Five of the six samples | We reject more messages than we should | `dates` in [sunrise.json](../backend/hospitals/sunrise.json) |
+| A3 | Every Sunrise system uses the sender names `SUNRISE_HIS` and `SUNRISE` | All six samples | We refuse the message as an unknown sender | `senders` in [sunrise.json](../backend/hospitals/sunrise.json) |
+| A4 | A message holds one patient, one order and one scan | All six samples | We reject a valid order with several scans | [rules.py](../backend/rules.py) |
+| A5 | The time in `OBR-6` is when the scan is booked | HL7 calls it the requested time, so it may only be a request | The worklist shows the wrong scan time | `fields` in [config.py](../backend/config.py) |
+| A6 | The order number in `ORC-2` is never reused within a hospital | It looks like a counter | Two orders could be mixed up | [records.py](../backend/records.py) |
+| A7 | An order without a phone number means "not sent", not "delete the phone" | Message 2 has no phone, but message 1 did | We keep an old phone number | [records.py](../backend/records.py) |
+| A8 | The same birth date and phone under two patient IDs may be one person | The assignment's own example | Twins sharing a parent's phone get flagged. We only flag, never merge | [views.py](../backend/views.py) |
+| A9 | Message IDs go up by one | 101, 102, 103, 105, 106, 108 | We warn about messages that were never meant for us | `message_ids_in_sequence` in [sunrise.json](../backend/hospitals/sunrise.json) |
+| A10 | Sunrise's system can show a long reply | We send every reason in full. HL7 2.3 allows 80 characters there, so ours can be too long | They see only the first reason. Our message log has them all | [outgoing.py](../backend/outgoing.py) |
 | A11 | Sunrise's system sends a message again if we return an error or do not answer | Most hospital systems do | A message sent while our database is down is lost | Nothing to change in code. Agree it with Sunrise |
 | A12 | Priority `S` is urgent, `A` is as soon as possible and `R` is routine | These are the usual HL7 codes. The samples use `S` and `R` | An urgent scan could sit too low. Codes we do not know show as Unknown, above Routine | `priorities` in the hospital config |
-| A13 | Sunrise's system can show a report sent as one `OBX` line per line of text | A common way to send text reports in HL7 | The report shows badly or not at all on their side | [outgoing.py](backend/outgoing.py) |
+| A13 | Sunrise's system can show a report sent as one `OBX` line per line of text | A common way to send text reports in HL7 | The report shows badly or not at all on their side | [outgoing.py](../backend/outgoing.py) |
 
 ## Questions for Sunrise
 

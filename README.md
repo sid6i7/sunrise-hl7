@@ -7,11 +7,24 @@ means adding one config file.
 It uses Python ([FastAPI](https://fastapi.tiangolo.com/)), [PostgreSQL](https://www.postgresql.org/docs/16/),
 [React](https://react.dev/learn) and [TypeScript](https://www.typescriptlang.org/docs/).
 
-![The worklist, with one possible duplicate patient and one order that needs mapping](docs/worklist.png)
+## Table of contents
+
+1. [Run it](#run-it)
+   - [Show the demo again](#show-the-demo-again)
+2. [Add a hospital](#add-a-hospital)
+3. [Problems in the sample data](#problems-in-the-sample-data)
+4. [How I used AI tools](#how-i-used-ai-tools)
+5. [What I would build next](#what-i-would-build-next)
+   - [Making it faster](#making-it-faster)
+6. [Where things are](#where-things-are)
+
+The go-live note for Sunrise's IT team is in [GO-LIVE.md](GO-LIVE.md).
+
+![The worklist, with one possible duplicate patient and one order that needs mapping](docs/images/worklist.png)
 
 | Two patient IDs that may be one person | A rejected message, and what the hospital needs to fix |
 |---|---|
-| ![Two patient records side by side, with the same birth date, sex and phone](docs/duplicate.png) | ![The reasons a message was rejected, above the original message](docs/rejected.png) |
+| ![Two patient records side by side, with the same birth date, sex and phone](docs/images/duplicate.png) | ![The reasons a message was rejected, above the original message](docs/images/rejected.png) |
 
 ## Run it
 
@@ -87,11 +100,11 @@ try this on.
 | 5 | The patient's sex is missing | Gives both reasons in one reply, so the hospital can fix them together |
 | 5 | The patient, `SH-104611`, was never registered either | Saves no patient or order until the message is corrected. Then it creates the patient from the order, as in message 4 |
 | 6 | Cancels the order from message 2 | Marks the order Cancelled and keeps it on record. It can no longer be reported |
-| 6 | The cancellation was sent at 11:15, but the scan was booked for 09:45, so it may already have happened | Cancels the order without a warning. We ask the hospital (Q13 in [NOTES.md](NOTES.md)) |
+| 6 | The cancellation was sent at 11:15, but the scan was booked for 09:45, so it may already have happened | Cancels the order without a warning. We ask the hospital (Q13 in [docs/NOTES.md](docs/NOTES.md)) |
 | All | The message numbers skip 104 and 107 | Shows each gap under **To fix** in the message log, because a message may have been lost. Staff can copy a note for the hospital and mark the gap as checked |
 
 Cases the samples do not include, such as the same message arriving twice or a cancellation arriving before its order,
-are in [NOTES.md](NOTES.md). It also has every assumption, the open questions for Sunrise and the reason for each decision.
+are in [docs/NOTES.md](docs/NOTES.md). It also has every assumption, the open questions for Sunrise and the reason for each decision.
 
 ## How I used AI tools
 
@@ -156,5 +169,6 @@ The app is quick at this size. These would matter with more hospitals and months
 | [.claude/commands/onboard.md](.claude/commands/onboard.md) | The onboarding helper for Claude Code |
 | [backend/hospitals](backend/hospitals) | One config file per hospital |
 | [frontend/src](frontend/src) | The worklist and the message log |
-| [HL7.md](HL7.md) | How to read an HL7 message |
+| [docs/HL7.md](docs/HL7.md) | How to read an HL7 message |
+| [docs/NOTES.md](docs/NOTES.md) | Assumptions, questions for Sunrise and the reason for each decision |
 | [GO-LIVE.md](GO-LIVE.md) | The go-live note for Sunrise's IT team |
