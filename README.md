@@ -4,11 +4,12 @@ This app takes HL7 v2 messages from a hospital's system (its HIS), checks them, 
 worklist. When a radiologist makes a report final, it creates the HL7 report for the hospital. Adding a hospital
 means adding one config file.
 
-It uses Python (FastAPI), PostgreSQL, React and TypeScript.
+It uses Python ([FastAPI](https://fastapi.tiangolo.com/)), [PostgreSQL](https://www.postgresql.org/docs/16/),
+[React](https://react.dev/learn) and [TypeScript](https://www.typescriptlang.org/docs/).
 
 ## Run it
 
-You need Docker.
+You only need Docker ([how to install it](https://docs.docker.com/get-docker/)). It sets up everything else.
 
 ```
 docker compose up --build -d
@@ -25,8 +26,8 @@ see one reply per message: `AA` is accepted, `AE` is rejected with the reasons. 
 Imran Shaikh's order. Lakshmi Rao's order is under **Cancelled**. Everything received is in the **Message log**.
 
 - **Send one message yourself:** `curl --data-binary @samples/1.hl7 http://localhost:8000/hl7`
-- **Turn on the AI suggestions (optional):** copy `backend/.env.example` to `backend/.env`, add a Gemini API key, and run
-  `docker compose up -d`. Without a key, staff pick the procedure from a list.
+- **Turn on the AI suggestions (optional):** copy `backend/.env.example` to `backend/.env`, add a Gemini API key
+  ([how to get one](https://aistudio.google.com/docs/api-key)), and run `docker compose up -d`. Without a key, staff pick the procedure from a list.
 - **Search the server log:** `docker compose logs backend | grep SUN000106`. It has one line per message and no patient
   details.
 - **Run the tests:** `docker compose exec backend pytest`
@@ -57,7 +58,7 @@ The second line forgets the procedure codes approved on screen, so message 4 nee
    `docker compose exec backend python check_hospital.py ../samples/lakeview.txt`
 5. Send the messages: `docker compose exec backend python send_samples.py ../samples/lakeview.txt`
 
-**With Claude Code:** `/onboard "Lakeview Diagnostics" samples/lakeview.txt` does these steps with you. It reads the messages,
+**With [Claude Code](https://code.claude.com/docs/en/quickstart):** `/onboard "Lakeview Diagnostics" samples/lakeview.txt` does these steps with you. It reads the messages,
 fills in what they prove, and asks about the rest. Use it only with sample messages that have no real patient details.
 
 If a mistake in the config caused rejections, fix it, then use **Try all again** in the message log under **To fix**.
