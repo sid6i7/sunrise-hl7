@@ -120,6 +120,8 @@ are in [docs/NOTES.md](docs/NOTES.md). It also has every assumption, the open qu
 code, name and type of scan, never patient details. It can answer "nothing fits". A person approves every match, and it is
 then saved to that hospital's configuration. If the AI is slow or down, everything else keeps working.
 
+<img src="docs/images/suggestion.png" width="720" alt="The AI suggests whole abdomen ultrasound for USG Whole Abd, with its reason and an Approve button">
+
 **To build it:** Claude Code wrote most of the code. I worked through the design with it part by part, made the decisions
 and questioned what it produced. These are places where I had to correct it:
 
