@@ -1,0 +1,46 @@
+Palm Grove Diagnostics (invented, for practice)
+
+What the hospital told us:
+- We have two branches, Main and East. They share the same patient IDs, which look like P0091X.
+- CHX is a chest X-ray PA, LSP is an MRI of the lumbar spine without contrast, HDC is a plain CT of the head.
+- STAT means urgent and RTN means routine.
+
+Message 1
+MSH|^~\&|PGCLOUD|PG_MAIN|SUPERPACS|5C|01/08/2027 08:05 AM||ADT^A04|m-5k2|P|2.3
+EVN|A04|01/08/2027 08:05 AM
+PID|1||V-3001|P0091X|Mathew^Lucy||05/06/1984|F||||||9000000051
+
+Message 2
+MSH|^~\&|PGCLOUD|PG_MAIN|SUPERPACS|5C|01/08/2027 08:15 AM||ORM^O01|m-5k9|P|2.3
+PID|1||V-3001|P0091X|Mathew^Lucy||05/06/1984|F
+ORC|NW|PG77|||||||01/08/2027 08:15 AM
+OBR|1|PG77||^^^CHX^Chest X-Ray PA||01/08/2027 09:30 AM||||||||||||||||||DX|||^^^^^STAT
+
+Message 3
+MSH|^~\&|PGCLOUD|PG_EAST|SUPERPACS|5C|01/08/2027 08:30 AM||ADT^A04|e-113|P|2.3
+EVN|A04|01/08/2027 08:30 AM
+PID|1||V-3044|P0118X|Mathews^Lucy||05/06/1984|F||||||9000000051
+
+Message 4
+MSH|^~\&|PGCLOUD|PG_EAST|SUPERPACS|5C|01/08/2027 08:41 AM||ORM^O01|e-117|P|2.3
+PID|1||V-3044|P0118X|Mathews^Lucy||05/06/1984|F
+ORC|NW|PG78|||||||01/08/2027 08:41 AM
+OBR|1|PG78||^^^LSP^MRI L-Spine||01/08/2027 02:15 PM||||||||||||||||||MR|||^^^^^RTN
+
+Message 5
+MSH|^~\&|PGCLOUD|PG_MAIN|SUPERPACS|5C|01/08/2027 09:02 AM||ORM^O01|m-5m4|P|2.3
+PID|1||V-3050|P0125X|Khanna^Dev||10/23/1959|M
+ORC|CA|PG79|||||||01/08/2027 09:02 AM
+OBR|1|PG79||^^^HDC^CT Head Plain||01/08/2027 03:00 PM||||||||||||||||||CT|||^^^^^RTN
+
+Message 6
+MSH|^~\&|PGCLOUD|PG_MAIN|SUPERPACS|5C|01/08/2027 09:00 AM||ORM^O01|m-5m1|P|2.3
+PID|1||V-3050|P0125X|Khanna^Dev||10/23/1959|M
+ORC|NW|PG79|||||||01/08/2027 09:00 AM
+OBR|1|PG79||^^^HDC^CT Head Plain||01/08/2027 03:00 PM||||||||||||||||||CT|||^^^^^RTN
+
+Message 7
+MSH|^~\&|PGCLOUD|PG_EAST|SUPERPACS|5C|01/08/2027 09:20 AM||ORM^O01|e-121|P|2.3
+PID|1||V-3061|P0131X|Paul^Nisha||07/19/1996|
+ORC|NW|PG80|||||||01/08/2027 09:20 AM
+OBR|1|PG80||^^^CHX^Chest X-Ray PA||01/08/2027 04:10 PM||||||||||||||||||DX|||^^^^^STAT

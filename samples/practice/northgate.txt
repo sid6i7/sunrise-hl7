@@ -1,0 +1,48 @@
+Northgate Hospital (invented, for practice)
+
+What the hospital told us:
+- Our patient IDs look like NG-4471. The region gives each patient a number too.
+- R-114 is a CT of the brain without contrast, R-220 is a CT of the abdomen and pelvis with contrast, R-301 is a chest X-ray PA.
+- Priority 1 means urgent, 2 means as soon as possible and 3 means routine.
+
+Message 1
+MSH|^~\&|NGHIS|NORTHGATE|SUPERPACS|5C|07-JAN-2027 08:10:00||ADT^A04|a7f2-9c|P|2.3
+EVN|A04|07-JAN-2027 08:10:00
+PID|1||5519032^^^REGION^PI~NG-4471^^^NORTHGATE^MR||Verma^Asha^R||04-JUL-1988|F|||||+91 90000 00041
+
+Message 2
+MSH|^~\&|NGHIS|NORTHGATE|SUPERPACS|5C|07-JAN-2027 08:22:10||ORM^O01|a7f3-01|P|2.3
+PID|1||5519032^^^REGION^PI~NG-4471^^^NORTHGATE^MR||Verma^Asha^R||04-JUL-1988|F
+ORC|NW|N5501|||||||07-JAN-2027 08:22:10
+OBR|1|N5501||R-114^CT Head w/o|1|07-JAN-2027 09:00:00||||||||||||||||||CT
+
+Message 3
+MSH|^~\&|NGHIS|NORTHGATE|SUPERPACS|5C|07-JAN-2027 08:22:10||ORM^O01|a7f3-01|P|2.3
+PID|1||5519032^^^REGION^PI~NG-4471^^^NORTHGATE^MR||Verma^Asha^R||04-JUL-1988|F
+ORC|NW|N5501|||||||07-JAN-2027 08:22:10
+OBR|1|N5501||R-114^CT Head w/o|1|07-JAN-2027 09:00:00||||||||||||||||||CT
+
+Message 4
+MSH|^~\&|NGHIS|NORTHGATE|SUPERPACS|5C|07-JAN-2027 08:40:31||ORM^O01|b012-44|P|2.3
+PID|1||5520178^^^REGION^PI~NG-4502^^^NORTHGATE^MR||Das^Rohan||11-FEB-1979|M
+ORC|NW|N5502|||||||07-JAN-2027 08:40:31
+OBR|1|N5502||R-220^CT Abd
+Pelvis + C|2|07-JAN-2027 10:15:00||||||||||||||||||CT
+
+Message 5
+MSH|^~\&|NGHIS|NORTHGATE|SUPERPACS|5C|07-JAN-2027 08:55:02||ORM^O01|b0c9-17|P|2.3
+PID|1||5519032^^^REGION^PI~NG-4471^^^NORTHGATE^MR||Verma^Asha^R||14-JUL-1988|F
+ORC|NW|N5503|||||||07-JAN-2027 08:55:02
+OBR|1|N5503||R-301^XR Chest PA|3|07-JAN-2027 10:45:00||||||||||||||||||DX
+
+Message 6
+MSH|^~\&|NGHIS|NORTHGATE|SUPERPACS|5C|07-JAN-2027 09:03:47||ORM^O01|b1d4-80|P|2.3
+PID|1||5520991^^^REGION^PI~4533^^^NORTHGATE^MR||Nair^Leela||30-SEP-1965|F
+ORC|NW|N5504|||||||07-JAN-2027 09:03:47
+OBR|1|N5504||R-301^XR Chest PA|3|07-JAN-2027 11:00:00||||||||||||||||||DX
+
+Message 7
+MSH|^~\&|NGHIS|NORTHGATE|SUPERPACS|5C|07-JAN-2027 09:20:15||ORM^O01|b2aa-06|P|2.3
+PID|1||5521340^^^REGION^PI~NG-4540^^^NORTHGATE^MR||Singh^Arun||22-MAR-2001|M
+ORC|NW|N5505|||||||07-JAN-2027 09:20:15
+OBR|1|N5505||R-118^CT Angio Head|1|07-JAN-2027 11:30:00||||||||||||||||||CT

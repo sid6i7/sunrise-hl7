@@ -1,0 +1,46 @@
+City Care Scans (invented, for practice)
+
+What the hospital told us:
+- Our patient IDs look like CC/20551.
+- MR09 is an MRI of the lumbar spine without contrast, US01 is an ultrasound of the whole abdomen, XR02 is a chest X-ray PA.
+- Our message numbers go up by one.
+
+Message 1
+MSH|^~\&|CCSOFT|CITYCARE|SUPERPACS|5C|06.01.2027 09:00||ADT^A04|88101|P|2.3
+EVN|A04|06.01.2027 09:00
+PID|1|CC/20551|||Kapoor^Neel||19.11.1972|M|||||9000000031
+
+Message 2
+MSH|^~\&|CCSOFT|CITYCARE|SUPERPACS|5C|06.01.2027 09:12||ORM^O01|88102|P|2.3
+PID|1|CC/20551|||Kapoor^Neel||19.11.1972|M
+ORC|NW|CC-71|||||||06.01.2027 09:12
+OBR|1|CC-71||MR09^MRI LS Spine|S|06.01.2027 10:30||||||||||||||||||MR
+
+Message 3
+MSH|^~\&|CCSOFT|CITYCARE|SUPERPACS|5C|06.01.2027 09:25||ADT^A04|88103|P|2.3
+EVN|A04|06.01.2027 09:25
+PID|1|CC/20874|||Kapur^Neel||19.11.1972|M|||||9000000031
+
+Message 4
+MSH|^~\&|CCSOFT|CITYCARE|SUPERPACS|5C|06.01.2027 09:31||ORM^O01|88104|P|2.3
+PID|1|CC/20874|||Kapur^Neel||19.11.1972|M
+ORC|NW|CC-72|||||||06.01.2027 09:31
+OBR|1|CC-72||MR15^MRI Knee Right|R|06.01.2027 11:45||||||||||||||||||MR
+
+Message 5
+MSH|^~\&|CCSOFT|CITYCARE|SUPERPACS|5C|06.01.2027 09:40||ORM^O01|88106|P|2.3
+PID|1|CC/20902|||Thomas^Sara||07.03.1990|F
+ORC|NW|CC-74|||||||06.01.2027 09:40
+OBR|1|CC-74||US01^USG Abdomen Whole|R|06.01.2027 12:15||||||||||||||||||US
+
+Message 6
+MSH|^~\&|CCSOFT|CITYCARE|SUPERPACS|5C|06.01.2027 09:52||ORM^O01|88107|P|2.3
+PID|1|CC/20917|||Reddy^Kiran||1983|M
+ORC|NW|CC-75|||||||06.01.2027 09:52
+OBR|1|CC-75||XR02^Chest X-ray PA|R|06.01.2027 12:30||||||||||||||||||DX
+
+Message 7
+MSH|^~\&|CCSOFT|CITYCARE|SUPERPACS|5C|06.01.2027 10:05||ORM^O01|88108|P|2.3
+PID|1|CC/20551|||Kapoor^Neel||19.11.1972|M
+ORC|CA|CC-71|||||||06.01.2027 10:05
+OBR|1|CC-71||MR09^MRI LS Spine|S|06.01.2027 10:30||||||||||||||||||MR

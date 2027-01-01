@@ -1,0 +1,48 @@
+Hillcrest Imaging (invented, for practice)
+
+What the centre told us:
+- Our patient numbers are HC and five digits, like HC40112.
+- We write dates with the day first.
+- CXR1 is a chest X-ray PA, CTAPC2 is a CT of the abdomen and pelvis with contrast, CTH0 is a plain CT of the head.
+- Our system numbers its messages to you 1, 2, 3 and so on.
+
+Message 1
+MSH|^~\&|HILLRIS|HILLCREST|SUPERPACS|5C|05-01-2027 09:10||ADT^A04|HCM7001|P|2.3
+EVN|A04|05-01-2027 09:10
+PID|1|HC40112|778812||Dsouza^Alan||04-07-1961|M|||||9000000021
+
+Message 2
+MSH|^~\&|HILLRIS|HILLCREST|SUPERPACS|5C|05-01-2027 09:20||ORM^O01|HCM7002|P|2.3
+PID|1|HC40112|778812||Dsouza^Alan||04-07-1961|M
+ORC|NW|H-901|||||||05-01-2027 09:20
+OBR|1|H-901||CTAPC2^CECT Abdomen
+Pelvis|S|05-01-2027 11:00||||||||||||||||||CT
+
+Message 3
+MSH|^~\&|HILLRIS|HILLCREST|SUPERPACS|5C|05-01-2027 09:35||ORM^O01|HCM7003|P|2.3
+PID|1|HC40187|779034||Iyer^Meena||09-02-1994|F
+ORC|CA|H-902|||||||05-01-2027 09:35
+OBR|1|H-902||CXR1^Chest PA|R|05-01-2027 11:30||||||||||||||||||DX
+
+Message 4
+MSH|^~\&|HILLRIS|HILLCREST|SUPERPACS|5C|05-01-2027 09:30||ORM^O01|HCM7004|P|2.3
+PID|1|HC40187|779034||Iyer^Meena||09-02-1994|F
+ORC|NW|H-902|||||||05-01-2027 09:30
+OBR|1|H-902||CXR1^Chest PA|R|05-01-2027 11:30||||||||||||||||||DX
+
+Message 5
+MSH|^~\&|HILLRIS|HILLCREST|SUPERPACS|5C|05-01-2027 09:50||ADT^A04|HCM7006|P|2.3
+EVN|A04|05-01-2027 09:50
+PID|1|HC40203|779120||Dsouza^Allan||04-07-1961|M|||||+91 90000 00021
+
+Message 6
+MSH|^~\&|HILLRIS|HILLCREST|SUPERPACS|5C|05-01-2027 10:05||ORM^O01|HCM7007|P|2.3
+PID|1|HC40203|779120||Dsouza^Allan||04-07-1961|M
+ORC|NW|H-904|||||||05-01-2027 10:05
+OBR|1|H-904||CTKUB^CT KUB Plain|R|05-01-2027 12:00||||||||||||||||||CT
+
+Message 7
+MSH|^~\&|HILLRIS|HILLCREST|SUPERPACS|5C|05-01-2027 10:15||ORM^O01|HCM7008|P|2.3
+PID|1|HC40219|779155||Bose^Tara|||F
+ORC|NW|H-905|||||||05-01-2027 10:15
+OBR|1|H-905||CTH0^CT Head|S|05-01-2027 10:45||||||||||||||||||CT
