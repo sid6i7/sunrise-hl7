@@ -15,6 +15,10 @@ It uses Python ([FastAPI](https://fastapi.tiangolo.com/)), [PostgreSQL](https://
 3. [Problems in the sample data](#problems-in-the-sample-data)
 4. [How I used AI tools](#how-i-used-ai-tools)
 5. [What I would build next](#what-i-would-build-next)
+   - [Before go-live](#before-go-live)
+   - [New features](#new-features)
+   - [Better screens](#better-screens)
+   - [More hospitals](#more-hospitals)
    - [Making it faster](#making-it-faster)
 6. [Project structure](#project-structure)
 
@@ -130,23 +134,36 @@ and questioned what it produced. These are places where I had to correct it:
 
 ## What I would build next
 
-1. **An MLLP listener.** Most hospital systems send HL7 over MLLP, not HTTP.
-2. **A secure connection.** The app uses plain HTTP today. Real patient data needs HTTPS, and a check that a message really
+Each list starts with the most important.
+
+### Before go-live
+
+1. **A secure connection.** The app uses plain HTTP today. Real patient data needs HTTPS, and a check that a message really
    comes from that hospital.
+2. **An MLLP listener.** Most hospital systems send HL7 over MLLP, not HTTP.
 3. **Sending reports to the hospital.** The app creates the report message but does not send it. It needs retries and an
    alert when the hospital does not confirm.
-4. **Background jobs for AI models.** Reading a report or an image can take longer than a hospital will wait for a reply.
-   The app would save the message, answer, and add a job. A separate worker would call the model, and a radiologist would
-   approve the result. If the model is down, orders still arrive.
-5. **Corrected reports.** A final report cannot be changed today.
-6. **More message types**, starting with patient updates and merges, so confirmed duplicates can be resolved.
-7. **An alert when a hospital goes quiet**, because no messages can mean a broken connection.
-8. **Login and roles**, so every approval and report has a name on it.
-9. **Hospital configs and approved codes in the database.** They are JSON files now, which is enough for one server and
-   a few hospitals. Tables would show who changed what and when, and every server would read the same copy.
-10. **Automated tests for the screens.** The backend has 266 tests. I checked the screens in a browser.
-11. **A design pass on the screens**, starting with the order panel. The details need clearer grouping, and actions such as
-   Undo need a better place. I would watch radiology staff use it first.
+4. **Login and roles**, so every approval and report has a name on it.
+5. **An alert when a hospital goes quiet**, because no messages can mean a broken connection.
+
+### New features
+
+1. **Corrected reports.** A final report cannot be changed today.
+2. **More message types**, starting with patient updates and merges, so confirmed duplicates can be resolved.
+3. **AI models that read reports or images.** They can take longer than a hospital will wait for a reply. The app would save
+   the message, answer, and add a job. A separate worker would call the model, and a radiologist would approve the result.
+   If the model is down, orders still arrive.
+
+### Better screens
+
+1. **A design pass**, starting with the order panel. The details need clearer grouping, and actions such as Undo need a
+   better place. I would watch radiology staff use it first.
+2. **Automated tests.** The backend has 266 tests. I checked the screens in a browser.
+
+### More hospitals
+
+Hospital configs and approved codes are JSON files now, which is enough for one server and a few hospitals. I would move
+them to **database tables**, to show who changed what and when, and so that every server reads the same copy.
 
 ### Making it faster
 
