@@ -102,6 +102,8 @@ Things we treat as true but Sunrise has not confirmed.
 | The helper is for sample messages without real patient details | It sends what it reads to an AI service |
 | A new config is checked with `check_hospital.py` before anything is sent | An accepted message that was read wrongly cannot be tried again |
 | The AI may answer "nothing fits" | A wrong match is worse than no match |
+| Our code checks the AI's answer. It hides a suggestion if the type of scan, the contrast or the view does not match | A better prompt was not enough. For a CT without contrast, the AI once suggested the one with contrast, which could harm a patient |
+| If the name does not mention contrast or the view, staff see a warning with the suggestion | The AI had to assume it, so the person approving should know |
 | The AI gets only the procedure code, name and modality | It does not need patient details |
 
 ## Changing an order we already have
@@ -133,8 +135,9 @@ Agreed on 1 January, and built that way.
 - An approved code is saved to that hospital's configuration, and waiting orders with the same code are updated.
 - If the AI is slow (8 seconds) or down, a person can still pick the code by hand.
 
-Tested with 16 procedure names on `gemini-3.5-flash-lite`. It matched 9 correctly and said "nothing fits" for the 7
-that had no match. "Chest X Ray" was matched to the PA view although the name does not say which view.
+Tested on `gemini-3.5-flash-lite` with [check_ai.py](../backend/check_ai.py): 39 scan names, 24 of them from the public price
+lists of AIIMS Bathinda, Nalbari and Diphu medical colleges. The last run got all 39 right. The prompt was improved using
+these same names, so new names may still go wrong. That is why our code checks each answer and a person approves it.
 
 ## Where a person corrected the AI tools
 

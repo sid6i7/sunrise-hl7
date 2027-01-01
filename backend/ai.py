@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from urllib.request import Request, urlopen
@@ -13,10 +14,20 @@ URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 TIMEOUT_SECONDS = 8
 NONE = "NONE"
+# The usual codes for the type of scan. CR and DX are both X-rays.
+SCAN_TYPES = {"CT": "CT", "MR": "MRI", "US": "ultrasound", "DX": "X-ray", "CR": "X-ray", "MG": "mammogram"}
+
+# Words in a hospital's name that settle the contrast or the view. Without one, staff are told it was assumed.
+SAYS_WITHOUT = re.compile(r"plain|without|w/o|\bnon\b|\bnc", re.IGNORECASE)
+SAYS_PA = re.compile(r"\bp\.?a\b|postero", re.IGNORECASE)
 
 INSTRUCTIONS = """You help radiology staff match a hospital's own procedure name to a standard procedure list.
-Pick a standard procedure only if the type of scan, the body part and the use of contrast all agree with
-the hospital's name. If the name does not mention contrast, treat it as without contrast.
+First say what the hospital's name says about contrast and about the X-ray view. Do not guess: if the name does not say
+it, answer NOT_SAID. Plain, NC and NCCT mean WITHOUT. CECT and CE mean WITH. "Plain and contrast" and P+C mean
+BOTH, which is a different scan from either one. CXR and "1 view" do not say which view: NOT_SAID. Use OTHER for any
+view that is not only PA, such as AP, lateral, 2 views, or PA and lateral.
+Then pick the standard procedure that is the same scan. The type of scan, the body part, the contrast and the view must
+all agree. If the name does not say the contrast, take it as without. If an X-ray name does not say the view, PA is fine.
 If nothing on the list is the same scan, answer NONE. A wrong match is worse than no match.
 Hospitals in India often shorten names: USG is ultrasound, Abd is abdomen, LS is lumbar spine.
 Give the reason in one plain sentence of at most 15 words, for a busy staff member."""
@@ -47,6 +58,7 @@ def ask(local_code: str, local_name: str, modality: str) -> Suggestion:
     body = {
         "model": MODEL,
         "store": False,
+        "generation_config": {"thinking_level": "low"},  # with the default, "minimal", it once misread CECT
         "system_instruction": INSTRUCTIONS,
         "input": f"Standard list:\n{standard}\n\nThe hospital's procedure:\n{scan}",
         "response_format": {
@@ -55,10 +67,12 @@ def ask(local_code: str, local_name: str, modality: str) -> Suggestion:
             "schema": {
                 "type": "object",
                 "properties": {
+                    "contrast": {"type": "string", "enum": ["WITH", "WITHOUT", "BOTH", "NOT_SAID"]},
+                    "view": {"type": "string", "enum": ["PA", "OTHER", "NOT_SAID"]},
                     "reason": {"type": "string"},
                     "code": {"type": "string", "enum": [*STANDARD_PROCEDURES, NONE]},
                 },
-                "required": ["reason", "code"],
+                "required": ["contrast", "view", "reason", "code"],
             },
         },
     }
@@ -75,4 +89,26 @@ def ask(local_code: str, local_name: str, modality: str) -> Suggestion:
         return Suggestion("none", reason=answer["reason"])
     if answer["code"] not in STANDARD_PROCEDURES:
         raise ValueError(f"the AI answered with an unknown code, {answer['code']!r}")
-    return Suggestion("found", answer["code"], answer["reason"])
+    return check(answer, local_name, modality)
+
+
+def check(answer: dict, local_name: str, modality: str) -> Suggestion:
+    """Hide a suggestion that contradicts the hospital's message, and say what had to be assumed.
+
+    The AI sometimes reads the name correctly and still picks the wrong scan, so we compare the two ourselves.
+    """
+    standard = STANDARD_PROCEDURES[answer["code"]]
+    name, contrast, view = standard["name"], answer["contrast"], answer["view"]
+    sent, suggested = SCAN_TYPES.get(modality), SCAN_TYPES[standard["modality"]]
+    if sent and sent != suggested:
+        return Suggestion("none", reason=f"The closest one is {suggested}, but the message says {sent}.")
+    if ("with contrast" in name and contrast != "WITH") or ("without contrast" in name and contrast in ("WITH", "BOTH")):
+        return Suggestion("none", reason=f"The closest one is {name}, but the contrast does not match.")
+    if "PA view" in name and view == "OTHER":
+        return Suggestion("none", reason=f"The closest one is {name}, but the view does not match.")
+    assumed = ""
+    if "without contrast" in name and not SAYS_WITHOUT.search(local_name):
+        assumed = " The name does not mention contrast."
+    if "PA view" in name and not SAYS_PA.search(local_name):
+        assumed = " The name does not say which view."
+    return Suggestion("found", answer["code"], answer["reason"] + assumed)

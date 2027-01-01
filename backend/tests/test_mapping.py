@@ -22,7 +22,9 @@ from views import list_messages, list_orders
 def gemini(monkeypatch):
     """Stands in for Gemini. Set .answer to a dict, raw text or an exception."""
     class Fake:
-        answer = {"code": "US-ABDOMEN-WHOLE", "reason": "USG means ultrasound."}
+        answer = {
+            "contrast": "NOT_SAID", "view": "NOT_SAID", "reason": "USG means ultrasound.", "code": "US-ABDOMEN-WHOLE",
+        }
         requests = []
 
     fake = Fake()
@@ -76,6 +78,44 @@ def test_the_ai_never_sees_the_patient(conn, gemini):
 def test_the_ai_may_say_nothing_fits(gemini):
     gemini.answer = {"code": "NONE", "reason": "No breast scan on the list."}
     assert suggest_procedure("MAMMO", "Mammogram", "MG") == Suggestion("none", None, "No breast scan on the list.")
+
+
+@pytest.mark.parametrize("code, modality, contrast, view", [
+    ("CT-ABD-PELVIS-CON", "CT", "WITHOUT", "NOT_SAID"),  # the AI really did this for an NCCT
+    ("CT-ABD-PELVIS-CON", "CT", "BOTH", "NOT_SAID"),
+    ("CT-ABD-PELVIS-CON", "CT", "NOT_SAID", "NOT_SAID"),
+    ("CT-BRAIN-PLAIN", "CT", "WITH", "NOT_SAID"),
+    ("CT-BRAIN-PLAIN", "CT", "BOTH", "NOT_SAID"),
+    ("XR-CHEST-PA", "DX", "NOT_SAID", "OTHER"),
+    ("US-ABDOMEN-WHOLE", "CT", "NOT_SAID", "NOT_SAID"),  # the message says it is another type of scan
+])
+def test_a_suggestion_that_contradicts_the_message_is_hidden(gemini, code, modality, contrast, view):
+    gemini.answer = {"contrast": contrast, "view": view, "reason": "R.", "code": code}
+    suggestion = suggest_procedure("X", "Some scan", modality)
+    assert suggestion.status == "none" and suggestion.code is None
+    assert suggestion.reason.startswith("The closest one is ")
+
+
+NO_CONTRAST, NO_VIEW = " The name does not mention contrast.", " The name does not say which view."
+
+
+@pytest.mark.parametrize("name, code, modality, warning", [
+    ("MRI LS Spine", "MR-LSPINE-PLAIN", "MR", NO_CONTRAST),
+    ("CT Brain", "CT-BRAIN-PLAIN", "CT", NO_CONTRAST),
+    ("CT Head Plain", "CT-BRAIN-PLAIN", "CT", ""),
+    ("NCCT Brain", "CT-BRAIN-PLAIN", "CT", ""),
+    ("MRI LS Spine w/o contrast", "MR-LSPINE-PLAIN", "MR", ""),
+    ("CT Brain Non-Contrast", "CT-BRAIN-PLAIN", "CT", ""),
+    ("CECT Abd + Pelvis", "CT-ABD-PELVIS-CON", "CT", ""),
+    ("Chest X Ray", "XR-CHEST-PA", "CR", NO_VIEW),
+    ("XR Chest PA", "XR-CHEST-PA", "DX", ""),
+    ("X-Ray Chest P.A.", "XR-CHEST-PA", "", ""),
+    ("USG Whole Abd", "US-ABDOMEN-WHOLE", "US", ""),
+])
+def test_staff_are_told_what_was_assumed_whatever_the_ai_claims(gemini, name, code, modality, warning):
+    contrast = "WITH" if "CON" in code else "WITHOUT"
+    gemini.answer = {"contrast": contrast, "view": "PA", "reason": "R.", "code": code}
+    assert suggest_procedure("X", name, modality) == Suggestion("found", code, "R." + warning)
 
 
 # The app works without it

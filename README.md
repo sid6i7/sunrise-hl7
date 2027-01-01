@@ -54,6 +54,7 @@ Imran Shaikh's order. Lakshmi Rao's order is under **Cancelled**. Everything rec
 - **Search the server log:** `docker compose logs backend | grep SUN000106`. It has one line per message and no patient
   details.
 - **Run the tests:** `docker compose exec backend pytest`
+- **Test the AI** after changing the prompt or the model: `docker compose exec backend python check_ai.py`. It needs a key.
 
 ### Show the demo again
 
@@ -117,8 +118,12 @@ are in [docs/NOTES.md](docs/NOTES.md). It also has every assumption, the open qu
 ## How I used AI tools
 
 **In the app:** Gemini suggests a standard procedure for a code the hospital's config does not have. It gets only the
-code, name and type of scan, never patient details. It can answer "nothing fits". A person approves every match, and it is
-then saved to that hospital's configuration. If the AI is slow or down, everything else keeps working.
+code, name and type of scan, never patient details. It can answer "nothing fits", and our code hides a suggestion if the
+type of scan, the contrast or the view does not match. A person approves every match, and it is then saved to that
+hospital's configuration. If the AI is slow or down, everything else keeps working.
+
+[check_ai.py](backend/check_ai.py) asks the real AI about 39 scan names with known answers. 24 of them come from the price
+lists of Indian hospitals.
 
 <img src="docs/images/suggestion.png" width="720" alt="The AI suggests whole abdomen ultrasound for USG Whole Abd, with its reason and an Approve button">
 
@@ -160,7 +165,7 @@ Each list starts with the most important.
 
 1. **A design pass**, starting with the order panel. The details need clearer grouping, and actions such as Undo need a
    better place. I would watch radiology staff use it first.
-2. **Automated tests.** The backend has 266 tests. I checked the screens in a browser.
+2. **Automated tests.** The backend has 284 tests. I checked the screens in a browser.
 
 ### More hospitals
 
@@ -208,6 +213,7 @@ sunrise-hl7/
 │   ├── db.py                database connection
 │   ├── logs.py              server log, without patient details
 │   ├── new_hospital.py      drafts a config from sample messages
+│   ├── check_ai.py          tests the AI on real scan names
 │   ├── check_hospital.py    shows how a config reads messages, without sending
 │   ├── send_samples.py      plays the hospital and sends messages
 │   └── tests/
