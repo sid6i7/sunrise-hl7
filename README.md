@@ -16,7 +16,7 @@ It uses Python ([FastAPI](https://fastapi.tiangolo.com/)), [PostgreSQL](https://
 4. [How I used AI tools](#how-i-used-ai-tools)
 5. [What I would build next](#what-i-would-build-next)
    - [Making it faster](#making-it-faster)
-6. [Where things are](#where-things-are)
+6. [Project structure](#project-structure)
 
 The go-live note for Sunrise's IT team is in [GO-LIVE.md](GO-LIVE.md).
 
@@ -160,19 +160,55 @@ The app is quick at this size. These would matter with more hospitals and months
    takes about 0.1 ms with two hospitals.
 5. **Reuse database connections.** Each request opens a new one.
 
-## Where things are
+## Project structure
 
-| Path | What it holds |
-|---|---|
-| [backend/hl7.py](backend/hl7.py) | Reads an HL7 message |
-| [backend/rules.py](backend/rules.py) | Decides if a message is accepted |
-| [backend/intake.py](backend/intake.py), [records.py](backend/records.py) | Save the message, the patient and the order |
-| [backend/missed.py](backend/missed.py) | Finds messages that never arrived |
-| [backend/outgoing.py](backend/outgoing.py) | Writes our replies and reports |
-| [backend/new_hospital.py](backend/new_hospital.py), [check_hospital.py](backend/check_hospital.py) | Start a new hospital's config, and check it before sending |
-| [.claude/commands/onboard.md](.claude/commands/onboard.md) | The onboarding helper for Claude Code |
-| [backend/hospitals](backend/hospitals) | One config file per hospital |
-| [frontend/src](frontend/src) | The worklist and the message log |
-| [docs/HL7.md](docs/HL7.md) | How to read an HL7 message |
-| [docs/NOTES.md](docs/NOTES.md) | Assumptions, questions for Sunrise and the reason for each decision |
-| [GO-LIVE.md](GO-LIVE.md) | The go-live note for Sunrise's IT team |
+New to HL7? Start with [docs/HL7.md](docs/HL7.md). The reason for each decision is in [docs/NOTES.md](docs/NOTES.md).
+
+```
+sunrise-hl7/
+├── README.md
+├── GO-LIVE.md               go-live note for Sunrise's IT team
+├── compose.yaml             starts the database, backend and frontend
+├── backend/
+│   ├── app.py               every web address (FastAPI)
+│   ├── hl7.py               reads an HL7 message
+│   ├── dates.py             reads a date only if it fits the format exactly
+│   ├── rules.py             decides if a message is accepted
+│   ├── intake.py            saves each message, then acts on it
+│   ├── records.py           saves patients and orders
+│   ├── missed.py            finds messages that never arrived
+│   ├── outgoing.py          writes our replies and reports as HL7
+│   ├── reports.py           makes a report final
+│   ├── views.py             what the two screens show
+│   ├── mapping.py           links a hospital's code to a standard one
+│   ├── ai.py                asks Gemini for a suggestion
+│   ├── config.py            loads and checks the hospital configs
+│   ├── hospitals/           one config file per hospital
+│   ├── procedures.json      the standard procedure list
+│   ├── schema.sql           database tables
+│   ├── db.py                database connection
+│   ├── logs.py              server log, without patient details
+│   ├── new_hospital.py      drafts a config from sample messages
+│   ├── check_hospital.py    shows how a config reads messages, without sending
+│   ├── send_samples.py      plays the hospital and sends messages
+│   └── tests/
+├── frontend/src/
+│   ├── App.tsx              the page and its two tabs
+│   ├── Worklist.tsx         orders, and the panel for one order
+│   ├── Mapping.tsx          AI suggestion and the Approve button
+│   ├── Report.tsx           writes a report and makes it final
+│   ├── MessageLog.tsx       every message, and what to fix
+│   ├── api.ts               calls to the backend
+│   ├── format.ts            dates and text for the screens
+│   └── ui.tsx               shared badges and panels
+├── samples/
+│   ├── 1.hl7 to 6.hl7       the six Sunrise messages
+│   ├── extra/               one more order, for the duplicate patient
+│   └── practice/            five invented hospitals to practise on
+├── docs/
+│   ├── NOTES.md             assumptions, open questions and decisions
+│   ├── HL7.md               how to read an HL7 message
+│   └── images/              screenshots for this page
+└── .claude/commands/
+    └── onboard.md           onboarding helper for Claude Code
+```
