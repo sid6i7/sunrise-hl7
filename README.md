@@ -7,27 +7,37 @@ means adding one config file.
 It uses Python ([FastAPI](https://fastapi.tiangolo.com/)), [PostgreSQL](https://www.postgresql.org/docs/16/),
 [React](https://react.dev/learn) and [TypeScript](https://www.typescriptlang.org/docs/).
 
+![The worklist, with one possible duplicate patient and one order that needs mapping](docs/worklist.png)
+
+| Two patient IDs that may be one person | A rejected message, and what the hospital needs to fix |
+|---|---|
+| ![Two patient records side by side, with the same birth date, sex and phone](docs/duplicate.png) | ![The reasons a message was rejected, above the original message](docs/rejected.png) |
+
 ## Run it
 
 You only need Docker ([how to install it](https://docs.docker.com/get-docker/)). It sets up everything else.
 
-```
-docker compose up --build -d
-```
+1. **Turn on the AI suggestions.** Copy the settings file, then add a Gemini API key to `backend/.env`
+   ([how to get one](https://aistudio.google.com/docs/api-key)):
+   ```
+   cp backend/.env.example backend/.env
+   ```
+   You can skip this. Everything else works without a key, and staff pick the procedure from a list. To add a key later,
+   run step 2 again.
+2. **Start the app:**
+   ```
+   docker compose up --build -d
+   ```
+3. **Open http://localhost:5173**, then send the six Sunrise messages from the assignment:
+   ```
+   docker compose exec backend python send_samples.py
+   ```
 
-Open http://localhost:5173, then send the six Sunrise messages from the assignment:
-
-```
-docker compose exec backend python send_samples.py
-```
-
-It says what each message is and waits for Enter before it sends it. Add `--all` to send them without waiting. You will
+The last command says what each message is and waits for Enter before it sends it. Add `--all` to send them without waiting. You will
 see one reply per message: `AA` is accepted, `AE` is rejected with the reasons. The worklist then shows
 Imran Shaikh's order. Lakshmi Rao's order is under **Cancelled**. Everything received is in the **Message log**.
 
 - **Send one message yourself:** `curl --data-binary @samples/1.hl7 http://localhost:8000/hl7`
-- **Turn on the AI suggestions (optional):** copy `backend/.env.example` to `backend/.env`, add a Gemini API key
-  ([how to get one](https://aistudio.google.com/docs/api-key)), and run `docker compose up -d`. Without a key, staff pick the procedure from a list.
 - **Search the server log:** `docker compose logs backend | grep SUN000106`. It has one line per message and no patient
   details.
 - **Run the tests:** `docker compose exec backend pytest`
@@ -117,7 +127,7 @@ and questioned what it produced. These are places where I had to correct it:
 8. **Login and roles**, so every approval and report has a name on it.
 9. **Hospital configs and approved codes in the database.** They are JSON files now, which is enough for one server and
    a few hospitals. Tables would show who changed what and when, and every server would read the same copy.
-10. **Automated tests for the screens.** The backend has 265 tests. I checked the screens in a browser.
+10. **Automated tests for the screens.** The backend has 266 tests. I checked the screens in a browser.
 11. **A design pass on the screens**, starting with the order panel. The details need clearer grouping, and actions such as
    Undo need a better place. I would watch radiology staff use it first.
 

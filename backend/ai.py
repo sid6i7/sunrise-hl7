@@ -24,16 +24,18 @@ Give the reason in one plain sentence of at most 15 words, for a busy staff memb
 
 @dataclass(frozen=True)
 class Suggestion:
-    status: str  # found, none (nothing on the list fits) or unavailable (the AI is slow, down or not set up)
+    status: str  # found, none (nothing on the list fits), off (no key) or unavailable (the AI is slow or down)
     code: str | None = None
     reason: str | None = None
 
 
 def suggest_procedure(local_code: str, local_name: str, modality: str) -> Suggestion:
     """Never raises. Staff can always pick from the list, so an AI problem must not stop them."""
+    if not os.environ.get("GEMINI_API_KEY"):
+        return Suggestion("off")
     try:
         return ask(local_code, local_name, modality)
-    except Exception as error:  # anything at all: no key, no network, a timeout or a strange answer
+    except Exception as error:  # anything at all: no network, a timeout or a strange answer
         log_event("no_ai_suggestion", WARNING, code=local_code, error=repr(error))
         return Suggestion("unavailable")
 

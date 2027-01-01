@@ -55,6 +55,15 @@ def test_a_suggestion_changes_nothing(conn, gemini):
     assert load_approved("sunrise") == {}
 
 
+@pytest.mark.parametrize("key", [None, ""])
+def test_without_a_key_the_ai_is_off_and_never_called(gemini, monkeypatch, key):
+    monkeypatch.delenv("GEMINI_API_KEY")
+    if key is not None:
+        monkeypatch.setenv("GEMINI_API_KEY", key)
+    assert suggest_procedure("USGWA", "USG Whole Abd", "US") == Suggestion("off")
+    assert gemini.requests == []
+
+
 def test_the_ai_never_sees_the_patient(conn, gemini):
     send(conn, sample(4))
     suggest_for(conn, 1)
@@ -76,10 +85,6 @@ def test_the_ai_may_say_nothing_fits(gemini):
 ])
 def test_any_ai_problem_only_means_no_suggestion(gemini, answer):
     gemini.answer = answer
-    assert suggest_procedure("USGWA", "USG Whole Abd", "US") == Suggestion("unavailable")
-
-
-def test_without_a_key_there_is_no_suggestion():
     assert suggest_procedure("USGWA", "USG Whole Abd", "US") == Suggestion("unavailable")
 
 

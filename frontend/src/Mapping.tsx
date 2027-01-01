@@ -41,6 +41,7 @@ export function Mapping({ order, waiting, refresh }: { order: Order; waiting: nu
       <div className="suggestion" aria-live="polite">
         <span className="by-ai"><Sparkles size={14} aria-hidden /> AI suggestion</span>
         {!suggestion && <p className="muted">Looking for a match…</p>}
+        {suggestion?.status === "off" && <p>AI suggestions are off. Add a Gemini API key to turn them on.</p>}
         {suggestion?.status === "unavailable" && <p>Not available right now. Choose from the list.</p>}
         {suggestion?.status === "none" && <p>No match on the list. {suggestion.reason}</p>}
         {suggested && (

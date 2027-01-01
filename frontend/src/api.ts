@@ -35,7 +35,7 @@ export type Order = {
 export type Procedure = { code: string; name: string; modality: string };
 
 export type Suggestion = {
-  status: "found" | "none" | "unavailable";
+  status: "found" | "none" | "off" | "unavailable";
   code: string | null;
   reason: string | null;
 };
